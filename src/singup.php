@@ -1,13 +1,14 @@
 <?php
 //step 1. Get database connection
 require('../config/database.php');
- 
+ //step 2 get from data =>pay 
 $f_name = trim( $_POST['fname'] );
 $l_name = trim( $_POST['lname'] );
 $m_number = trim( $_POST['mnumber'] );
 $id_number = trim( $_POST['idnumber'] );
 $e_mail =trim( $_POST['email'] );
 $p_wd =trim( $_POST['passwd'] );
+$url_photo = "photos/user_default.png";
 //
 
 //$ecn_pass = password_hash($p_wd, PASSWORD_DEFAULT);
@@ -29,13 +30,24 @@ if(pg_num_rows($res_check) > 0){
 } else{
 //step 3. create query to insert into
 $query="
-insert into users(
-firstname, lastname, mobile_number, 
-ide_number, email, password
+insert into users
+(
+                    firstname, 
+                    lastname,
+                    mobile_number,
+                    ide_number,
+                    email,
+                    password,
+                    url_photo
 ) 
 values(
-'$f_name', '$l_name', '$m_number', '$id_number', 
-'$e_mail', '$ecn_pass'
+        '$f_name',
+         '$l_name', 
+         '$m_number', 
+         '$id_number', 
+         '$e_mail',
+         '$ecn_pass',
+         '$url_photo';
 )
 ";
 //step 4. Execute query

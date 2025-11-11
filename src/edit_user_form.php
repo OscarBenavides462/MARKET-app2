@@ -57,6 +57,8 @@ if (!$result)
             name ="lastname" 
             value = "<?php echo $lname?>"
             required /><br><br>
+
+       <br> <label>User photo</label><imput type = "file" name = "photo_user"></br>
             <button>Update user</button>
     </form>
     </center>

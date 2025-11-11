@@ -4,7 +4,7 @@ session_start();
 
 if(!isset($_SESSION['session_user_id']))
     {
-        header('refresh:0;url=main.php');
+        header('refresh:0;url=error_403.html');
     }
 ?>
 
@@ -23,4 +23,3 @@ if(!isset($_SESSION['session_user_id']))
     
 </body>
 </html>
-
